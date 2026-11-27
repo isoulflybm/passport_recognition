@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-multipart
+paddleocr
+opencv-python-headless
+pillow
+deepface
+tf-keras
+mrz
+passporteye
+insightface
+onnxruntime

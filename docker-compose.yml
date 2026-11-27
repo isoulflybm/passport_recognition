@@ -1,15 +1,19 @@
-app:
+services:
+  passport_recognition:
     build: .
     pull_policy: build
     ports:
-      - "${APP_PORT:-8082}:80"
+      - "${APP_PORT:-8090}:8000"
+    volumes:
+      - models_cache:/app/models
     networks:
-      - default
       - shared_net
-    environment:
-      # ... остальные переменные ...
-      PASSPORT_RECOGNITION_URL: ${PASSPORT_RECOGNITION_URL:-http://passport_recognition:8000}
+    restart: always
+
+volumes:
+  models_cache:
 
 networks:
   shared_net:
-    external: true
+    name: shared_net
+    driver: bridge

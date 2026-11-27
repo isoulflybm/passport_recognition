@@ -1,0 +1,15 @@
+app:
+    build: .
+    pull_policy: build
+    ports:
+      - "${APP_PORT:-8082}:80"
+    networks:
+      - default
+      - shared_net
+    environment:
+      # ... остальные переменные ...
+      PASSPORT_RECOGNITION_URL: ${PASSPORT_RECOGNITION_URL:-http://passport_recognition:8000}
+
+networks:
+  shared_net:
+    external: true
